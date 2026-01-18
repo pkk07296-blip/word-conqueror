@@ -1,0 +1,473 @@
+:root {
+  --neon: #00f2ff;
+  --bg: #050508;
+  --glass: rgba(255, 255, 255, 0.05);
+}
+
+* { box-sizing: border-box; }
+
+/* 横屏模式下的UC浏览器优化 */
+@media (max-height: 500px) {
+  /* 学习页 - 横屏时优化 */
+  .study-container {
+    padding: 10px;
+    padding-top: 80px; /* 减小顶部间距 */
+  }
+  .word-hero-card {
+    padding: 20px 15px; /* 减小卡片内边距 */
+    margin-bottom: 20px; /* 减小卡片间距 */
+  }
+  .word-en-blue {
+    font-size: 28px !important; /* 进一步减小字体 */
+  }
+  .word-ph-yellow {
+    font-size: 16px !important; /* 进一步减小字体 */
+  }
+  .word-cn-large {
+    font-size: 20px !important; /* 进一步减小字体 */
+  }
+  .study-progress-bar {
+    margin-bottom: 20px; /* 减小进度条间距 */
+  }
+  .giant-btn-row {
+    gap: 10px; /* 减小按钮间距 */
+  }
+  .huge-btn {
+    padding: 18px 0 !important; /* 减小按钮大小 */
+    font-size: 20px !important; /* 减小按钮字体 */
+  }
+  
+  /* 全局顶栏 - 横屏时优化 */
+  .global-stats {
+    padding: 8px !important; /* 减小顶栏内边距 */
+  }
+  .c-item {
+    padding: 6px 10px !important; /* 减小货币项大小 */
+    font-size: 14px !important; /* 减小货币项字体 */
+  }
+  .c-btn {
+    padding: 6px 12px !important; /* 减小按钮大小 */
+    font-size: 14px !important; /* 减小按钮字体 */
+  }
+  .user-pill {
+    font-size: 14px !important; /* 减小用户名字体 */
+  }
+}
+
+/* 响应式设计 - 媒体查询 */
+@media (max-width: 768px) {
+  /* 登录页 */
+  .auth-card { width: 90%; padding: 30px 20px; }
+  
+  /* 地图页 */
+  .map-view { padding: 80px 20px 50px; }
+  .map-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .node-row-30px { gap: 15px; }
+  
+  /* 对战页 */
+  .arena-stage { flex-direction: column; gap: 20px; padding: 20px; }
+  .fighter-column { width: 100%; max-width: 220px; }
+  .battle-word-q { font-size: 36px; }
+  .arena-input { font-size: 24px; }
+  
+  /* 学习页 */
+  .study-container { padding: 20px; padding-top: 100px; /* 防止被导航栏覆盖 */ }
+  .word-hero-card { padding: 30px 20px; overflow-x: auto; /* 允许横向滚动 */ }
+  .word-en-blue { font-size: 36px; /* 不换行，允许横向滚动 */ }
+  .word-ph-yellow { font-size: 18px; /* 不换行，允许横向滚动 */ }
+  .word-cn-large { font-size: 24px; /* 不换行，允许横向滚动 */ }
+  .giant-btn-row { flex-direction: column; }
+  
+  /* 交易所 */
+  .shop-grid-refined { flex-direction: column; }
+  
+  /* 对手选择 */
+  .ai-horizontal-list { flex-direction: column; align-items: center; }
+  .ai-card-premium { width: 250px; }
+  
+  /* 战斗模式选择 */
+  .track-giant-group { flex-direction: column; align-items: center; }
+  .track-btn-premium { width: 250px; }
+  
+  /* 全局顶栏 */
+  .global-stats { flex-direction: column; gap: 10px; background: rgba(0, 0, 0, 0.8); padding: 10px; border-radius: 15px; }
+  .currency-rack { flex-wrap: wrap; justify-content: center; }
+  
+  /* 学习进度条 */
+  .study-progress-bar { width: 100%; }
+  
+  /* 标题文字 */
+  .title-text-glow { font-size: 28px; margin-bottom: 30px; }
+}
+
+@media (max-width: 480px) {
+  /* 登录页 */
+  .auth-card { width: 95%; padding: 25px 15px; }
+  
+  /* 地图页 */
+  .map-grid { grid-template-columns: 1fr; gap: 15px; }
+  
+  /* 学习页 */
+  .study-container { padding-top: 120px; /* 防止被导航栏覆盖 */ }
+  .word-hero-card { overflow-x: auto; /* 允许横向滚动 */ }
+  .word-en-blue { font-size: 32px; /* 不换行，允许横向滚动 */ }
+  .word-ph-yellow { font-size: 16px; /* 不换行，允许横向滚动 */ }
+  .word-cn-large { font-size: 20px; /* 不换行，允许横向滚动 */ }
+  
+  /* 对战页 */
+  .battle-word-q { font-size: 28px; }
+  .arena-input { font-size: 20px; }
+}
+body { margin: 0; background: var(--bg); color: white; font-family: 'PingFang SC', sans-serif; overflow-x: hidden; }
+
+/* 登录主按钮 - 深度定制 UI */
+.main-action-btn {
+  width: 100%;
+  padding: 16px;
+  margin-top: 10px;
+  background: linear-gradient(135deg, var(--neon) 0%, #00a2ff 100%);
+  color: #000;
+  font-size: 18px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 4px 15px rgba(0, 242, 255, 0.3);
+}
+
+/* 按钮悬浮：变亮、外发光、轻微向上浮动 */
+.main-action-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 242, 255, 0.5);
+  filter: brightness(1.1);
+}
+
+/* 按钮点击：瞬间缩放反馈 */
+.main-action-btn:active {
+  transform: translateY(-1px) scale(0.97);
+  box-shadow: 0 2px 10px rgba(0, 242, 255, 0.4);
+}
+
+/* 按钮内部的光影扫过效果 */
+.main-action-btn::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 20%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: rotate(30deg);
+  transition: all 0.5s;
+}
+
+.main-action-btn:hover::after {
+  left: 120%;
+}
+
+/* 底部切换链接的 UI 微调 */
+.auth-toggle {
+  margin-top: 25px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.auth-toggle em, .neon-link {
+  color: var(--neon);
+  font-style: normal;
+  font-weight: bold;
+  text-decoration: underline;
+  margin-left: 5px;
+}
+
+.auth-toggle:hover {
+  color: #fff;
+  text-shadow: 0 0 10px var(--neon);
+}
+
+/* 输入框容器堆叠 */
+.input-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 35px;
+  width: 100%;
+}
+
+/* 输入框本体 */
+.input-stack input {
+  width: 100%;
+  padding: 16px 20px;
+  background: rgba(0, 0, 0, 0.4); /* 深色半透底色 */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: #fff;
+  font-size: 16px;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 1px;
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5); /* 增加内陷深度感 */
+}
+
+/* 输入框占位符颜色 */
+.input-stack input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* 关键：输入框聚焦状态 (Focus) */
+.input-stack input:focus {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--neon); /* 变为青色边框 */
+  box-shadow: 0 0 15px rgba(0, 242, 255, 0.2), 
+              inset 0 2px 4px rgba(0, 0, 0, 0.5);
+  transform: translateY(-2px); /* 聚焦时轻微浮起 */
+}
+
+/* 自动填充时的背景色修复 */
+.input-stack input:-webkit-autofill,
+.input-stack input:-webkit-autofill:hover, 
+.input-stack input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #fff;
+  -webkit-box-shadow: 0 0 0px 1000px #1a1a2e inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* 修正 1：登录页确保不重叠 */
+.auth-screen-fixed { position: fixed; inset: 0; background: radial-gradient(circle, #1a1a2e, #050508); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.auth-card { width: 380px; padding: 40px; background: rgba(255,255,255,0.02); backdrop-filter: blur(20px); border-radius: 35px; border: 1px solid rgba(255,255,255,0.1); text-align: center; }
+
+/* 修正 2：地图间距与滚动 */
+.map-view { height: 100vh; overflow-y: auto; padding: 100px 5% 50px; }
+.map-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.unit-container { background: var(--glass); padding: 20px; border-radius: 25px; border: 1px solid rgba(255,255,255,0.05); }
+.unit-label { font-size: 12px; color: #666; font-weight: bold; margin-bottom: 15px; }
+.node-row-30px { display: flex; gap: 30px; justify-content: space-between; }
+.node { flex: 1; height: 50px; background: rgba(0,0,0,0.3); border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.3s; }
+.node.active { background: var(--neon); color: #000; box-shadow: 0 0 15px var(--neon); }
+
+/* 修正 3：对战页元素比例调整，防止挤压 */
+.arena-stage { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; gap: 40px; padding: 0 40px; background: #000; }
+.fighter-column { width: 220px; flex-shrink: 0; }
+.fighter-plate { background: var(--glass); padding: 30px 15px; border-radius: 25px; border: 1px solid rgba(255,255,255,0.1); text-align: center; }
+.player-plate { border-left: 4px solid var(--neon); transform: perspective(1000px) rotateY(10deg); }
+.ai-plate { border-right: 4px solid var(--ai-c); transform: perspective(1000px) rotateY(-10deg); }
+
+.battle-center-piece { flex: 1; max-width: 600px; display: flex; flex-direction: column; align-items: center; }
+.timer-system { width: 100%; margin-bottom: 20px; }
+.timer-track { width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
+.timer-fill { height: 100%; background: var(--neon); transition: width 0.1s linear; }
+.timer-fill.critical { background: #ff4444; box-shadow: 0 0 10px #ff4444; }
+
+.arena-battle-card { width: 100%; padding: 60px 30px; background: rgba(255,255,255,0.03); border-radius: 40px; border: 1px solid rgba(255,255,255,0.1); text-align: center; }
+.battle-word-q { font-size: 52px; font-weight: 900; margin-bottom: 30px; word-break: break-word; }
+.arena-input { width: 100%; background: transparent; border: none; border-bottom: 3px solid rgba(255,255,255,0.1); color: #fff; font-size: 28px; text-align: center; padding: 10px; }
+
+/* 修正 4：学习页按钮对齐 */
+.full-screen-center { height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.study-container { width: 100%; max-width: 700px; display: flex; flex-direction: column; align-items: center; }
+.word-hero-card { width: 100%; padding: 50px; background: var(--glass); border-radius: 40px; text-align: center; margin-bottom: 30px; }
+.word-en-blue { font-size: 72px; color: #a5f3fc; font-weight: 900; }
+.word-ph-yellow { font-size: 24px; color: #fef08a; margin: 10px 0; }
+.word-cn-large { font-size: 38px; color: #fff; }
+.giant-btn-row { display: flex; gap: 20px; width: 100%; }
+.huge-btn { flex: 1; padding: 22px 0; border-radius: 18px; font-size: 24px; font-weight: 900; cursor: pointer; border: none; }
+
+/* 修正 5：交易所内容对齐 */
+.shop-layout-premium { width: 100%; max-width: 850px; text-align: center; }
+.shop-grid-refined { display: flex; gap: 20px; margin: 30px 0; }
+.shop-card { flex: 1; padding: 30px; background: var(--glass); border-radius: 30px; border: 1px solid rgba(255,255,255,0.1); }
+.exchange-row { display: flex; align-items: center; justify-content: center; gap: 15px; margin: 25px 0; background: rgba(0,0,0,0.2); padding: 15px; border-radius: 15px; }
+.ex-val { font-size: 24px; font-weight: 900; }
+.ex-val-cny { font-size: 24px; font-weight: 900; color: #fbbf24; }
+
+/* 通用样式 */
+.global-stats { position: fixed; top: 20px; left: 20px; right: 20px; display: flex; justify-content: space-between; align-items: center; z-index: 100; }
+.currency-rack { display: flex; gap: 10px; }
+.c-item { background: rgba(0,0,0,0.5); padding: 8px 12px; border-radius: 10px; font-weight: bold; }
+.c-btn { background: var(--neon); border: none; padding: 8px 15px; border-radius: 10px; font-weight: 900; cursor: pointer; }
+.fade-in { animation: fadeIn 0.4s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* 对手选择界面布局 */
+.selection-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.title-text-glow {
+  font-size: 42px;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 0 20px var(--neon);
+  margin-bottom: 50px;
+  letter-spacing: 4px;
+}
+
+/* AI 卡片横向容器 */
+.ai-horizontal-list {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 50px;
+  perspective: 1000px;
+}
+
+/* 高级 AI 角色卡片 */
+.ai-card-premium {
+  width: 180px;
+  padding: 30px 20px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 动态背景光晕 - 使用变量控制颜色 */
+.ai-card-premium::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at center, var(--ai-color), transparent 70%);
+  opacity: 0;
+  transition: 0.3s;
+  z-index: 0;
+}
+
+.ai-card-premium:hover {
+  transform: translateY(-15px) scale(1.05);
+  border-color: var(--ai-color);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5), 0 0 20px var(--ai-color);
+}
+
+.ai-card-premium:hover::before {
+  opacity: 0.15;
+}
+
+.ai-icon-big {
+  font-size: 64px;
+  margin-bottom: 20px;
+  z-index: 1;
+  filter: drop-shadow(0 0 10px rgba(255,255,255,0.3));
+}
+
+.ai-name-label {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 12px;
+  z-index: 1;
+}
+
+.ai-speed-tag {
+  font-size: 12px;
+  font-family: 'Inter', sans-serif;
+  padding: 4px 10px;
+  border: 1px solid;
+  border-radius: 8px;
+  font-weight: 900;
+  z-index: 1;
+}
+
+/* 战斗模式选择布局 */
+.track-layout {
+  text-align: center;
+}
+
+.track-giant-group {
+  display: flex;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.track-btn-premium {
+  width: 280px;
+  padding: 40px 20px;
+  background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 30px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: 0.3s;
+}
+
+.track-btn-premium:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--neon);
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(0, 242, 255, 0.2);
+}
+
+.track-sub {
+  font-size: 12px;
+  color: var(--neon);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  opacity: 0.7;
+}
+
+.track-main {
+  font-size: 26px;
+  font-weight: 900;
+  color: #fff;
+}
+
+/* 返回按钮（幽灵风格） */
+.ghost-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.5);
+  padding: 12px 30px;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: 0.3s;
+}
+
+.ghost-btn:hover {
+  border-color: #fff;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.delete-acc-btn {
+  background: rgba(255, 77, 77, 0.1);
+  color: #ff4d4d;
+  border: 1px solid #ff4d4d;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.delete-acc-btn:hover {
+  background: #ff4d4d;
+  color: white;
+  box-shadow: 0 0 10px rgba(255, 77, 77, 0.4);
+}
